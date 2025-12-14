@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>회원가입</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      /* 에러 메시지 스타일 (빨간색) */
+      .field-error {
+        border-color: #dc3545;
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mt-5">회원 가입 화면</h1>
+      <!-- 회원가입 폼 -->
+        <div class="mt-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title text-center mb-4">회원정보 입력</h3>
+              <form th:action="@{/api/members}" method="post" th:object="${addMemberRequest}">
+                <!-- 이름 -->
+                <div class="form-group">
+                  <label for="name">이름</label>
+                  <input type="text" th:field="*{name}" class="form-control" 
+                         th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" 
+                         placeholder="이름을 입력하세요">
+                  <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <!-- 이메일 -->
+                <div class="form-group">
+                  <label for="email">이메일</label>
+                  <input type="email" th:field="*{email}" class="form-control" 
+                         th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'" 
+                         placeholder="example@email.com">
+                  <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <!-- 비밀번호 -->
+                <div class="form-group">
+                  <label for="password">비밀번호</label>
+                  <input type="password" th:field="*{password}" class="form-control" 
+                         th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'" 
+                         placeholder="비밀번호를 입력하세요">
+                  <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+                <!-- 나이 -->
+                <div class="form-group">
+                  <label for="age">나이</label>
+                  <input type="text" th:field="*{age}" class="form-control" 
+                         th:classappend="${#fields.hasErrors('age')} ? 'is-invalid'" 
+                         placeholder="나이를 입력하세요">
+                  <div class="invalid-feedback" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+                </div>
+                <!-- 전화번호 -->
+                <div class="form-group">
+                  <label for="mobile">전화번호</label>
+                  <input type="tel" th:field="*{mobile}" class="form-control" 
+                         th:classappend="${#fields.hasErrors('mobile')} ? 'is-invalid'" 
+                         placeholder="010-1234-5678">
+                  <div class="invalid-feedback" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></div>
+                </div>
+                <!-- 주소 -->
+                <div class="form-group">
+                  <label for="address">주소</label>
+                  <input type="text" th:field="*{address}" class="form-control" 
+                         th:classappend="${#fields.hasErrors('address')} ? 'is-invalid'" 
+                         placeholder="주소를 입력하세요">
+                  <div class="invalid-feedback" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+                </div>
+                <!-- 회원가입 버튼 -->
+                <div class="text-center mt-4">
+                  <button type="submit" class="btn btn-primary btn-block">회원가입하기</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

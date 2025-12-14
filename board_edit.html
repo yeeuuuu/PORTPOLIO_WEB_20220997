@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>블로그 게시판</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mt-5">NEW 블로그 게시판</h1>
+      <!-- 게시글 리스트 -->
+      <div class="mt-5">
+        <h2>현재 게시글 내용보기</h2>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>제목</th>
+              <th>작성자</th>
+              <th>작성일</th>
+              <th>조회수</th>
+              <th>좋아요</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="board : ${boards}">
+              <td th:text="${board.id}"></td>
+              <td>
+                <a th:href="@{/board_view/{id}(id=${board.id})}">
+                  <span th:text="${board.title}"></span>
+                </a>
+              </td>
+              <td th:text="${board.user}"></td>
+              <td th:text="${board.newdate}"></td>
+              <td th:text="${board.count}"></td>
+              <td th:text="${board.likec}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- 게시글 수정 폼 -->
+      <div class="mt-4">
+        <h2>게시글을 수정 합니다.</h2>
+        <form
+          th:action="@{/api/board_edit/{id}(id=${boards.id})}"
+          method="post"
+          name="content"
+        >
+          <div class="form-group">
+            <label for="title">제목:</label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              th:value="${boards.title}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="content">내용:</label>
+            <textarea
+              class="form-control"
+              id="content"
+              name="content"
+              rows="5"
+              required
+              th:text="${boards.content}"
+            ></textarea>
+          </div>
+          <!-- ✅ 추가: hidden 필드들 -->
+          <input type="hidden" id="user" name="user" th:value="${boards.user}" />
+          <input type="hidden" id="newdate" name="newdate" th:value="${boards.newdate}" />
+          <input type="hidden" id="count" name="count" th:value="${boards.count}" />
+          <input type="hidden" id="likec" name="likec" th:value="${boards.likec}" />
+          
+          <button type="submit" class="btn btn-primary">수정</button>
+          <a class="btn btn-secondary" th:href="@{/board_list}">취소</a>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
